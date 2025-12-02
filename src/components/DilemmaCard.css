@@ -1,0 +1,219 @@
+.dilemma-card {
+  max-width: 800px;
+  width: 100%;
+  padding: 2rem;
+  background: #1a1a1a;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dilemma-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.dilemma-question {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #e0e0e0;
+  text-align: center;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.option-button {
+  position: relative;
+  padding: 1.5rem;
+  background: #2a2a2a;
+  border: 2px solid #3a3a3a;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.option-button:hover:not(.disabled) {
+  background: #3a3a3a;
+  border-color: #4a4a4a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.option-button.disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.option-button.selected {
+  border-color: #4a9eff;
+  background: #2a3a4a;
+  box-shadow: 0 0 20px rgba(74, 158, 255, 0.3);
+}
+
+.option-a.selected {
+  border-color: #4a9eff;
+  background: #1a2a3a;
+}
+
+.option-b.selected {
+  border-color: #ff6b6b;
+  background: #3a1a1a;
+}
+
+.option-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.option-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.option-stats {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #3a3a3a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vote-percentage {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4a9eff;
+}
+
+.option-b.selected .vote-percentage {
+  color: #ff6b6b;
+}
+
+.vote-count {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.vs-divider {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #666;
+  padding: 0.5rem 0;
+}
+
+.results-container {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #3a3a3a;
+}
+
+.results-bar {
+  display: flex;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.results-bar-a {
+  background: linear-gradient(135deg, #4a9eff 0%, #357abd 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 1rem;
+  transition: width 0.5s ease;
+  animation: slideInLeft 0.5s ease;
+}
+
+.results-bar-b {
+  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1rem;
+  transition: width 0.5s ease;
+  animation: slideInRight 0.5s ease;
+}
+
+@keyframes slideInLeft {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    width: 0;
+  }
+}
+
+.results-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.total-votes {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  .dilemma-card {
+    padding: 1.5rem;
+  }
+
+  .dilemma-title {
+    font-size: 1.5rem;
+  }
+
+  .dilemma-question {
+    font-size: 1.125rem;
+  }
+
+  .option-button {
+    padding: 1.25rem;
+  }
+
+  .option-text {
+    font-size: 1rem;
+  }
+}
+
